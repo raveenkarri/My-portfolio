@@ -12,6 +12,7 @@ import { apiRequest } from "@/lib/client-api";
 export default function AuthForm({ mode = "login" }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState("");
   const [form, setForm] = useState({
     name: "",
     username: "",
@@ -23,11 +24,42 @@ export default function AuthForm({ mode = "login" }) {
 
   const onChange = (event) => {
     const { name, value } = event.target;
+    setFormError("");
     setForm((prev) => ({ ...prev, [name]: name === "username" ? value.toLowerCase() : value }));
+  };
+
+  const validate = () => {
+    if (!form.email || !form.password) {
+      return "Email and password are required.";
+    }
+
+    if (isRegister) {
+      if (!form.name || form.name.trim().length < 2) {
+        return "Please enter your full name.";
+      }
+
+      if (!/^[a-z0-9_-]{3,24}$/.test(form.username)) {
+        return "Username must be 3-24 chars with lowercase letters, numbers, _ or -.";
+      }
+
+      if (form.password.length < 8) {
+        return "Password must be at least 8 characters.";
+      }
+    }
+
+    return "";
   };
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    const validationError = validate();
+
+    if (validationError) {
+      setFormError(validationError);
+      toast.error(validationError);
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -104,6 +136,7 @@ export default function AuthForm({ mode = "login" }) {
             required
           />
         </div>
+        {formError ? <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{formError}</p> : null}
 
         <Button type="submit" className="w-full" disabled={loading}>
           {loading ? "Please wait..." : isRegister ? "Create account" : "Sign in"}

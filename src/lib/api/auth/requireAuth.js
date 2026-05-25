@@ -1,11 +1,28 @@
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
-import { getTokenFromRequest, verifyAuthToken } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, verifyAuthToken } from "@/lib/auth";
+import { toUserDTO } from "@/utils/dto";
+import { toSerializable } from "@/utils/serialize";
+
+function extractToken(req) {
+  const cookieHeader = req?.headers?.cookie || "";
+
+  if (!cookieHeader) {
+    return null;
+  }
+
+  const tokenPair = cookieHeader
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${AUTH_COOKIE_NAME}=`));
+
+  return tokenPair ? decodeURIComponent(tokenPair.slice(AUTH_COOKIE_NAME.length + 1)) : null;
+}
 
 export async function requireAuth(req, res) {
   try {
     await connectDB();
-    const token = getTokenFromRequest(req);
+    const token = extractToken(req);
 
     if (!token) {
       res.status(401).json({ message: "Unauthorized" });
@@ -20,8 +37,9 @@ export async function requireAuth(req, res) {
       return null;
     }
 
-    req.user = user;
-    return user;
+    const safeUser = toUserDTO(toSerializable(user));
+    req.user = safeUser;
+    return safeUser;
   } catch {
     res.status(401).json({ message: "Unauthorized" });
     return null;

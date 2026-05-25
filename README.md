@@ -33,6 +33,7 @@ A full-stack portfolio builder built with Next.js App Router, MongoDB, JWT auth,
 ```txt
 src/
   app/
+    api/
     dashboard/
     login/
     register/
@@ -46,11 +47,9 @@ src/
     ui/
   lib/
     api/auth/
+  services/
+  utils/
   models/
-  pages/api/
-    auth/
-    portfolio/
-    upload.js
 public/uploads/
 ```
 

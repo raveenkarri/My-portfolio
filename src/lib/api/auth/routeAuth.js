@@ -1,10 +1,8 @@
-﻿import { connectDB } from "@/lib/db";
 import { AUTH_COOKIE_NAME, verifyAuthToken } from "@/lib/auth";
-import User from "@/models/User";
+import { getUserById } from "@/services/auth-service";
 
 export async function getAuthenticatedUserFromRequest(request) {
   try {
-    await connectDB();
     const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
     if (!token) {
@@ -12,8 +10,7 @@ export async function getAuthenticatedUserFromRequest(request) {
     }
 
     const decoded = verifyAuthToken(token);
-    const user = await User.findById(decoded.sub).select("_id name email username").lean();
-    return user || null;
+    return await getUserById(decoded.sub);
   } catch {
     return null;
   }

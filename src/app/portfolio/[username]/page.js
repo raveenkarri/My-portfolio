@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import PublicPortfolioView from "@/components/portfolio/PublicPortfolioView";
-import { getPortfolioByUsername } from "@/lib/portfolio-service";
+import { getPortfolioByUsername } from "@/services/portfolio-service";
 
 export async function generateMetadata({ params }) {
   const { username } = await params;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizeTheme } from "@/utils/theme";
 
 const hexColorRegex = /^#[0-9A-Fa-f]{6}$/;
 
@@ -65,11 +66,13 @@ export const portfolioSchema = z.object({
     twitter: z.string().url("Invalid Twitter URL").optional().or(z.literal("")),
     website: z.string().url("Invalid website URL").optional().or(z.literal("")),
   }),
-  theme: z.object({
-    backgroundColor: z.string().regex(hexColorRegex, "Use hex color like #0f172a"),
-    textColor: z.string().regex(hexColorRegex, "Use hex color like #e2e8f0"),
-    accentColor: z.string().regex(hexColorRegex, "Use hex color like #22d3ee"),
-    fontFamily: z.string().trim().default("Space Grotesk"),
-  }),
+  theme: z
+    .object({
+      backgroundColor: z.string().regex(hexColorRegex, "Use hex color like #0f172a"),
+      textColor: z.string().regex(hexColorRegex, "Use hex color like #f8fafc"),
+      accentColor: z.string().regex(hexColorRegex, "Use hex color like #22d3ee"),
+      fontFamily: z.string().trim().default("Space Grotesk"),
+    })
+    .transform((theme) => normalizeTheme(theme)),
 });
 

@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import { attachAuthCookie, comparePassword, signAuthToken } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators";
+import { toUserDTO } from "@/utils/dto";
 
 export async function POST(request) {
   try {
@@ -23,14 +24,10 @@ export async function POST(request) {
     }
 
     const token = signAuthToken(user._id.toString());
+    const safeUser = toUserDTO(user);
     const response = NextResponse.json(
       {
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          username: user.username,
-        },
+        user: safeUser,
       },
       { status: 200 },
     );

@@ -1,12 +1,10 @@
-﻿import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import Portfolio from "@/models/Portfolio";
+import { NextResponse } from "next/server";
+import { getPortfolioByUsername } from "@/services/portfolio-service";
 
 export async function GET(_request, { params }) {
   try {
-    await connectDB();
-    const username = String(params.username).toLowerCase();
-    const portfolio = await Portfolio.findOne({ username }).lean();
+    const { username } = await params;
+    const portfolio = await getPortfolioByUsername(username);
 
     if (!portfolio) {
       return NextResponse.json({ message: "Portfolio not found" }, { status: 404 });

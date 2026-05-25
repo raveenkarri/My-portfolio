@@ -41,6 +41,8 @@ export async function uploadBufferToCloudinary(fileBuffer, options = {}) {
       {
         folder: options.folder || process.env.CLOUDINARY_UPLOAD_FOLDER || "portfolio-builder",
         resource_type: "image",
+        allowed_formats: ["jpg", "jpeg", "png", "webp"],
+        transformation: [{ quality: "auto", fetch_format: "auto" }],
       },
       (error, result) => {
         if (error) {

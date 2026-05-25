@@ -4,6 +4,8 @@ import User from "@/models/User";
 import Portfolio from "@/models/Portfolio";
 import { attachAuthCookie, hashPassword, signAuthToken } from "@/lib/auth";
 import { registerSchema } from "@/lib/validators";
+import { toUserDTO } from "@/utils/dto";
+import { normalizeTheme } from "@/utils/theme";
 
 export async function POST(request) {
   try {
@@ -45,23 +47,19 @@ export async function POST(request) {
         twitter: "",
         website: "",
       },
-      theme: {
+      theme: normalizeTheme({
         backgroundColor: "#0f172a",
-        textColor: "#e2e8f0",
+        textColor: "#f8fafc",
         accentColor: "#22d3ee",
         fontFamily: "Space Grotesk",
-      },
+      }),
     });
 
     const token = signAuthToken(user._id.toString());
+    const safeUser = toUserDTO(user);
     const response = NextResponse.json(
       {
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          username: user.username,
-        },
+        user: safeUser,
       },
       { status: 201 },
     );

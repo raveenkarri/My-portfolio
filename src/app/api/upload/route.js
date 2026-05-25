@@ -56,6 +56,6 @@ export async function POST(request) {
 
     return NextResponse.json({ filePath: `/uploads/${fileName}`, storage: "local" }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({ message: error.message || "Upload failed" }, { status: 400 });
+    return NextResponse.json({ message: error.message || "Upload failed" }, { status: 500 });
   }
 }

@@ -1,4 +1,6 @@
 export const emptyPortfolio = {
+  id: "",
+  userId: "",
   name: "",
   username: "",
   title: "",
@@ -16,10 +18,12 @@ export const emptyPortfolio = {
   },
   theme: {
     backgroundColor: "#0f172a",
-    textColor: "#e2e8f0",
+    textColor: "#f8fafc",
     accentColor: "#22d3ee",
     fontFamily: "Space Grotesk",
   },
+  createdAt: null,
+  updatedAt: null,
 };
 
 export const fontOptions = ["Space Grotesk", "Plus Jakarta Sans", "DM Sans", "Poppins"];

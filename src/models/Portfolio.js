@@ -54,7 +54,7 @@ const PortfolioSchema = new mongoose.Schema(
     },
     theme: {
       backgroundColor: { type: String, default: "#0f172a" },
-      textColor: { type: String, default: "#e2e8f0" },
+      textColor: { type: String, default: "#f8fafc" },
       accentColor: { type: String, default: "#22d3ee" },
       fontFamily: { type: String, default: "Space Grotesk" },
     },
