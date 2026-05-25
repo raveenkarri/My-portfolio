@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio Builder (Full-Stack SaaS)
+
+A full-stack portfolio builder built with Next.js App Router, MongoDB, JWT auth, Multer image uploads (local or Cloudinary), Tailwind CSS, and Framer Motion.
+
+## Tech Stack
+
+- Next.js 16 (App Router + API routes)
+- React 19 (JavaScript)
+- MongoDB + Mongoose
+- JWT + HTTP-only cookies
+- Multer for uploads (local disk fallback + optional Cloudinary)
+- Tailwind CSS v4
+- Framer Motion
+- Zod validation
+- React Hot Toast notifications
+
+## Features
+
+- User registration, login, and logout
+- Bcrypt password hashing
+- Secure JWT cookie auth
+- Protected dashboard route (`/dashboard`)
+- Per-user portfolio CRUD
+- Unique public URL (`/portfolio/[username]`)
+- Image uploads for profile and projects
+- Theme customization (background/text/accent/font)
+- Responsive SaaS-style dashboard UI
+- Public portfolio SEO metadata
+- Skeleton loading states and error handling
+
+## Project Structure
+
+```txt
+src/
+  app/
+    dashboard/
+    login/
+    register/
+    portfolio/[username]/
+  components/
+    auth/
+    dashboard/
+    landing/
+    portfolio/
+    providers/
+    ui/
+  lib/
+    api/auth/
+  models/
+  pages/api/
+    auth/
+    portfolio/
+    upload.js
+public/uploads/
+```
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Update environment values in `.env.local`:
+
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN` (optional)
+- `CLOUDINARY_CLOUD_NAME` (optional)
+- `CLOUDINARY_API_KEY` (optional)
+- `CLOUDINARY_API_SECRET` (optional)
+- `CLOUDINARY_UPLOAD_FOLDER` (optional)
+
+4. Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run API test suite:
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+## API Endpoints
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+- `GET /api/portfolio/me`
+- `PUT /api/portfolio/me`
+- `GET /api/portfolio/[username]`
+- `POST /api/upload`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
+- If Cloudinary env vars are set, uploads are stored in Cloudinary.
+- If Cloudinary env vars are not set, uploads are stored locally under `public/uploads`.
+- Max upload size is 2MB.
+- Allowed image types: JPG, JPEG, PNG, WEBP.
+- For production, use a strong `JWT_SECRET` and a managed MongoDB deployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
